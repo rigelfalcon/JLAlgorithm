@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software archive and the accompanying article."
+type: software
+title: "JLAlgorithm: MATLAB Implementation of the Accelerated Block Janashia-Lagvilava Matrix Spectral Factorization Algorithm"
+version: 1.0.0
+date-released: 2026-12-11
+license: GPL-3.0
+repository-code: "https://github.com/rigelfalcon/JLAlgorithm"
+authors:
+  - family-names: "Wang"
+    given-names: "Ying"
+    affiliation: "University of Electronic Science and Technology of China (UESTC)"
+  - family-names: "Ephremidze"
+    given-names: "Lasha"
+    affiliation: "Kutaisi International University; Razmadze Mathematical Institute of Tbilisi State University"
+  - family-names: "García Reyes"
+    given-names: "Ronaldo"
+    affiliation: "University of Electronic Science and Technology of China (UESTC)"
+  - family-names: "Valdés-Sosa"
+    given-names: "Pedro Antonio"
+    affiliation: "University of Electronic Science and Technology of China (UESTC)"
+preferred-citation:
+  type: article
+  title: "Exponential Speedup of the Janashia-Lagvilava Matrix Spectral Factorization Algorithm"
+  journal: "Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences"
+  year: 2026
+  doi: "10.1098/rspa.2026.0794"
+  authors:
+    - family-names: "Ephremidze"
+      given-names: "Lasha"
+    - family-names: "García Reyes"
+      given-names: "Ronaldo"
+    - family-names: "Valdés-Sosa"
+      given-names: "Pedro"
+    - family-names: "Wang"
+      given-names: "Ying"

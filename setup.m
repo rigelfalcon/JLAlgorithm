@@ -1,8 +1,5 @@
-% restoredefaultpath
-addpath(genpath('./external/'))
+% Add core Janashia-Lagvilava spectral factorization directories to the MATLAB path.
+repoRoot = fileparts(mfilename('fullpath'));
+addpath(fullfile(repoRoot, 'external', 'JLpackage'));
+addpath(fullfile(repoRoot, 'utility'));
 
-addpath(genpath('./utility/'))
-
-set(groot, 'defaultFigureCloseRequestFcn', 'delete(gcf)');
-% profile -memory on;
-profile('-memory','on');  % an alternative

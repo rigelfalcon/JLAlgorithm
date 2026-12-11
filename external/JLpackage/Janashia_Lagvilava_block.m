@@ -139,57 +139,6 @@ for r=1:d2
     end
 end
 
-%{
-    phi_temp = permute(pagemtimes(A_ext(r,1:r,:),U_ext_last(1:r,1:r,:)),[2,3,1]);
-
-    % phi_temp=reshape(A_ext(r,1:r,:), [r,FFTP]);
-
-    %      phi_temp(r,:)=1./phi_temp(r,:);
-    %
-    phi_temp=ifft(phi_temp,FFTP,2);
-
-    if r==2
-        phi_max=abs(phi_temp(1:r-1,FF2:end));
-    else
-        phi_max=max(abs(phi_temp(1:r-1,FF2:end)));
-    end
-    temp=phi_max>10^(-4);
-
-    N = FF2-find(temp~=0, 1, 'first');
-
-    b=phi_temp(r,1:N+1);
-    b=inverse_polynomial(b);
-
-    G=zeros(r,N+1,dtype);
-
-    G(r,:)=b(1,:);
-
-
-    G(1:r-1,1:N)=phi_temp(1:r-1,FFTP-N+1:FFTP);
-
-
-    clear  phi_temp
-
-    U=subprogram34(G);
-
-    U_ext=fft(U,FFTP,3);
-
-    U_ext(r,:,:)=conj(U_ext(r,:,:));
-
-    % for k=1:FFTP
-    %     A_ext(:,1:r,k)=A_ext(:,1:r,k)*U_ext(:,:,k);
-    % end
-    % A_ext(:,1:r,:)=pagemtimes(A_ext(:,1:r,:),U_ext);
-    % U_ext(1:r,1:r,:)=pagemtimes(U_ext_last(1:r,1:r,:),U_ext(1:r,1:r,:));
-    % U_ext_last(1:r-1,1:r,:)=pagemtimes(U_ext_last(1:r-1,1:r-1,:),U_ext(1:r-1,1:r,:));
-    % U_ext_last(r,1:r,:)=U_ext(r,:,:);
-    % U_ext_last(1:r,r,:)=U_ext(:,r,:);
-    U_ext_last(1:r,1:r,:)=pagemtimes(U_ext_last(1:r,1:r,:),U_ext(1:r,1:r,:));
-
-end
-
-A_ext=pagemtimes(A_ext,U_ext_last);
-%}
 
 toc
 %--------------HERE WE CHECK THE FINAL RESULT
