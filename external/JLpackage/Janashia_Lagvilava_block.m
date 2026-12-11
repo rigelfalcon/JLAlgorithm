@@ -95,7 +95,7 @@ for r=1:d2
             phi_max=permute(max(abs(phi_temp(:,1:M,FF2:end)),[],[1,2]),[3,1,2]);
         end
         temp=phi_max>10^(-4);
-        N = FF2-find(temp~=0, 1, 'first');
+        N = FF2 + 3 - find(temp~=0, 1, 'first');
         % N=ceil(N/M);   
 
         % b=phi_temp(r,1:N+1);
